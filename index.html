@@ -23,6 +23,10 @@
       --sapphire:    #2A4A7F;
       --ruby:        #8B1A2F;
       --emerald:     #1A5C3C;
+      --topaz:       #C97B2C;
+      --amethyst:    #6B3FA0;
+      --steel:       #4A6FA5;
+      --jade:        #1F7A5C;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -140,6 +144,10 @@
     .gem-emerald   { background: var(--emerald); }
     .gem-gold      { background: var(--gold); }
     .gem-amber     { background: var(--amber); }
+    .gem-topaz     { background: var(--topaz); }
+    .gem-amethyst  { background: var(--amethyst); }
+    .gem-steel     { background: var(--steel); }
+    .gem-jade      { background: var(--jade); }
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
@@ -153,6 +161,13 @@
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, var(--border-soft), transparent);
+    }
+    .section-note {
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--text-sub);
+      font-style: italic;
+      margin: -18px 0 20px;
     }
 
     /* ── Grid ── */
@@ -173,6 +188,12 @@
     .field label .req {
       color: var(--amber);
       margin-left: 3px;
+    }
+    .field .field-hint {
+      font-size: 10.5px;
+      font-weight: 300;
+      color: var(--text-sub);
+      opacity: 0.75;
     }
 
     .field input,
@@ -217,6 +238,17 @@
       padding: 2px 8px;
       border-radius: 20px;
       margin-left: 8px;
+    }
+    .optional-badge {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      background: rgba(122,92,60,0.08);
+      border: 1px solid rgba(122,92,60,0.18);
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 10px;
     }
 
     /* ── Confidentiality Banner ── */
@@ -387,7 +419,7 @@
       letter-spacing: 2px;
     }
 
-    /* ── Photo Upload ── */
+    /* ── Photo / Document Upload ── */
     .photo-upload-wrap {
       display: flex;
       align-items: flex-start;
@@ -408,6 +440,7 @@
       position: relative;
       transition: border-color 0.2s;
     }
+    .photo-preview.doc-preview { width: 160px; height: 100px; }
     .photo-preview img {
       width: 100%; height: 100%;
       object-fit: cover;
@@ -450,7 +483,7 @@
       width: fit-content;
     }
     .photo-upload-btn:hover { background: var(--gold-pale); border-color: var(--gold); }
-    #photoInput { display: none; }
+    .photo-upload-wrap input[type="file"] { display: none; }
     .photo-hint {
       font-size: 11.5px;
       font-weight: 300;
@@ -601,7 +634,7 @@
                     <input type="file" id="photoInput" name="photo" accept="image/jpeg,image/png,image/webp"/>
                     <div class="photo-hint">Upload a recent passport-size photograph.<br>Accepted formats: JPG, PNG &nbsp;&middot;&nbsp; Max size: 2 MB</div>
                     <div class="photo-name" id="photoName"></div>
-                    <button type="button" class="photo-remove" id="photoRemove" onclick="removePhoto()">&#10005; Remove</button>
+                    <button type="button" class="photo-remove" id="photoRemove" onclick="removeUpload('photo')">&#10005; Remove</button>
                   </div>
                 </div>
               </div>
@@ -696,6 +729,212 @@
               </div>
             </div>
           </div>
+
+          <!-- Section 4: Education Details -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-gem gem-topaz"></div>
+              <h2 class="section-title">Education Details</h2>
+              <div class="section-title-line"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Highest Degree <span class="req">*</span></label>
+                <select id="degree" name="degree" required>
+                  <option value="" disabled selected>Select highest degree</option>
+                  <option>High School</option>
+                  <option>Diploma</option>
+                  <option>Bachelor's Degree</option>
+                  <option>Master's Degree</option>
+                  <option>Doctorate (Ph.D.)</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Specialization / Field of Study</label>
+                <input type="text" id="specialization" name="specialization" placeholder="e.g. Commerce, Computer Science"/>
+              </div>
+              <div class="field">
+                <label>Institution / University Name <span class="req">*</span></label>
+                <input type="text" id="institution" name="institution" placeholder="Name of institution" required/>
+              </div>
+              <div class="field">
+                <label>Year of Completion <span class="req">*</span></label>
+                <input type="number" id="yearOfCompletion" name="yearOfCompletion" min="1960" max="2035" placeholder="e.g. 2021" required/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Identification Documents -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-gem gem-amethyst"></div>
+              <h2 class="section-title">Identification Documents</h2>
+              <div class="section-title-line"></div>
+            </div>
+
+            <!-- Aadhar -->
+            <div class="grid-2" style="margin-bottom:22px;">
+              <div class="field">
+                <label>Aadhar Number <span class="req">*</span></label>
+                <input type="text" id="aadharNumber" name="aadharNumber" placeholder="12-digit Aadhar number" maxlength="12" inputmode="numeric" required/>
+                <span class="field-hint">Enter without spaces, e.g. 123456789012</span>
+              </div>
+              <div class="field">
+                <label>Date of Birth (as per Aadhar)</label>
+                <input type="date" id="aadharDob" name="aadharDob"/>
+              </div>
+            </div>
+            <div style="margin-bottom:24px;">
+              <p style="font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);margin-bottom:14px;">Aadhar Card Image <span style="color:var(--amber)">*</span></p>
+              <div class="photo-upload-wrap">
+                <div class="photo-preview doc-preview" id="aadharPreview">
+                  <img id="aadharImg" src="" alt="Preview"/>
+                  <div class="photo-placeholder" id="aadharPlaceholder">
+                    <div class="photo-placeholder-icon">&#128196;</div>
+                    <div class="photo-placeholder-text">Aadhar<br>Preview</div>
+                  </div>
+                </div>
+                <div class="photo-upload-right">
+                  <label class="photo-upload-btn" for="aadharInput">&#9670; &nbsp;Choose File</label>
+                  <input type="file" id="aadharInput" name="aadharPhoto" accept="image/jpeg,image/png,image/webp"/>
+                  <div class="photo-hint">Upload a clear photo/scan of your Aadhar card.<br>Accepted formats: JPG, PNG &nbsp;&middot;&nbsp; Max size: 2 MB</div>
+                  <div class="photo-name" id="aadharName"></div>
+                  <button type="button" class="photo-remove" id="aadharRemove" onclick="removeUpload('aadhar')">&#10005; Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="height:1px;background:linear-gradient(90deg,var(--border-soft),transparent);margin-bottom:24px;"></div>
+
+            <!-- PAN -->
+            <div class="grid-2" style="margin-bottom:22px;">
+              <div class="field">
+                <label>PAN Number <span class="req">*</span></label>
+                <input type="text" id="panNumber" name="panNumber" placeholder="e.g. ABCDE1234F" maxlength="10" style="text-transform:uppercase;" required/>
+                <span class="field-hint">Format: 5 letters, 4 digits, 1 letter</span>
+              </div>
+              <div class="field">
+                <label>Name as per PAN</label>
+                <input type="text" id="panName" name="panName" placeholder="Full name as printed on PAN card"/>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);margin-bottom:14px;">PAN Card Image <span style="color:var(--amber)">*</span></p>
+              <div class="photo-upload-wrap">
+                <div class="photo-preview doc-preview" id="panPreview">
+                  <img id="panImg" src="" alt="Preview"/>
+                  <div class="photo-placeholder" id="panPlaceholder">
+                    <div class="photo-placeholder-icon">&#128196;</div>
+                    <div class="photo-placeholder-text">PAN<br>Preview</div>
+                  </div>
+                </div>
+                <div class="photo-upload-right">
+                  <label class="photo-upload-btn" for="panInput">&#9670; &nbsp;Choose File</label>
+                  <input type="file" id="panInput" name="panPhoto" accept="image/jpeg,image/png,image/webp"/>
+                  <div class="photo-hint">Upload a clear photo/scan of your PAN card.<br>Accepted formats: JPG, PNG &nbsp;&middot;&nbsp; Max size: 2 MB</div>
+                  <div class="photo-name" id="panName_file"></div>
+                  <button type="button" class="photo-remove" id="panRemove" onclick="removeUpload('pan')">&#10005; Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 6: System / IT Asset Details -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-gem gem-steel"></div>
+              <h2 class="section-title">System Details</h2>
+              <div class="section-title-line"></div>
+              <span class="optional-badge">Optional &middot; IT to confirm</span>
+            </div>
+            <p class="section-note">If a company system has already been assigned to you, please fill this in. Otherwise, leave blank — IT will update this after asset allocation.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label>System</label>
+                <input type="text" id="systemAssetId" name="systemAssetId" placeholder="e.g. RJ-LAP-0042"/>
+              </div>
+              <div class="field">
+                <label>System Type</label>
+                <select id="systemType" name="systemType">
+                  <option value="" disabled selected>Select system type</option>
+                  <option>Laptop</option>
+                  <option>Desktop</option>
+                  <option>Not Assigned Yet</option>
+                </select>
+              </div>
+              <div class="field col-span-2">
+                <label>Specifications</label>
+                <input type="text" id="systemSpecs" name="systemSpecs" placeholder="e.g. Dell Latitude, i5, 8GB RAM, 512GB SSD, Windows 11"/>
+              </div>
+              <div class="field">
+                <label>Date Assigned</label>
+                <input type="date" id="systemAssignedDate" name="systemAssignedDate"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 7: Banking Details -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-gem gem-jade"></div>
+              <h2 class="section-title">Banking Details</h2>
+              <div class="section-title-line"></div>
+            </div>
+            <p class="section-note">Used solely for salary disbursement. This information is kept strictly confidential.</p>
+            <div class="grid-2">
+              <div class="field">
+                <label>Account Holder Name <span class="req">*</span></label>
+                <input type="text" id="bankAccountHolder" name="bankAccountHolder" placeholder="As per bank records" required/>
+              </div>
+              <div class="field">
+                <label>Bank Name <span class="req">*</span></label>
+                <input type="text" id="bankName" name="bankName" placeholder="e.g. HDFC Bank" required/>
+              </div>
+              <div class="field">
+                <label>Account Number <span class="req">*</span></label>
+                <input type="text" id="bankAccountNumber" name="bankAccountNumber" placeholder="Bank account number" inputmode="numeric" required/>
+              </div>
+              <div class="field">
+                <label>IFSC Code <span class="req">*</span></label>
+                <input type="text" id="ifscCode" name="ifscCode" placeholder="e.g. HDFC0001234" maxlength="11" style="text-transform:uppercase;" required/>
+              </div>
+              <div class="field">
+                <label>Account Type <span class="req">*</span></label>
+                <select id="accountType" name="accountType" required>
+                  <option value="" disabled selected>Select account type</option>
+                  <option>Savings</option>
+                  <option>Current</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Branch Address <span class="req">*</span></label>
+                <input type="text" id="branchAddress" name="branchAddress" placeholder="Branch city / address" required/>
+              </div>
+            </div>
+
+            <div style="margin-top:24px;">
+              <p style="font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);margin-bottom:14px;">Cancelled Cheque <span style="color:var(--amber)">*</span></p>
+              <div class="photo-upload-wrap">
+                <div class="photo-preview doc-preview" id="chequePreview">
+                  <img id="chequeImg" src="" alt="Preview"/>
+                  <div class="photo-placeholder" id="chequePlaceholder">
+                    <div class="photo-placeholder-icon">&#128196;</div>
+                    <div class="photo-placeholder-text">Cheque<br>Preview</div>
+                  </div>
+                </div>
+                <div class="photo-upload-right">
+                  <label class="photo-upload-btn" for="chequeInput">&#9670; &nbsp;Choose File</label>
+                  <input type="file" id="chequeInput" name="chequePhoto" accept="image/jpeg,image/png,image/webp"/>
+                  <div class="photo-hint">Upload a photo/scan of a cancelled cheque.<br>Accepted formats: JPG, PNG &nbsp;&middot;&nbsp; Max size: 2 MB</div>
+                  <div class="photo-name" id="chequeName"></div>
+                  <button type="button" class="photo-remove" id="chequeRemove" onclick="removeUpload('cheque')">&#10005; Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Acknowledgement -->
           <div class="acknowledgement">
             <label class="ack-label">
@@ -735,16 +974,74 @@
     // ⚙️  CONFIGURATION — fill in your own values
     // ─────────────────────────────────────────────
     const CONFIG = {
-      // Cloudinary
-      cloudinaryCloudName: 'dlc8sblnh',       // e.g. 'rj-hr'
-      cloudinaryUploadPreset: 'rjhr-unsigned',  // e.g. 'rj_unsigned'
+      // Cloudinary — cloud name is shared across presets
+      cloudinaryCloudName: 'dlc8sblnh',
+
+      // Preset for general/low-sensitivity uploads (passport photo)
+      cloudinaryUploadPreset: 'rjhr-unsigned',
+
+      // Preset for sensitive KYC documents (Aadhar, PAN, cancelled cheque)
+      // Uploads into the employee-kyc/ folder in Cloudinary
+      cloudinaryKycUploadPreset: 'rjhr-sensitive-docs',
 
       // SheetsDB
       sheetsDbApiUrl: 'https://sheetdb.io/api/v1/ahzag8lz5pemz'
     };
     // ─────────────────────────────────────────────
 
-   
+    // ── Upload widget registry ──
+    // Maps a logical key to its DOM element ids, so all upload widgets
+    // (photo, aadhar, pan, cheque) share the same preview/remove logic.
+    const UPLOADS = {
+      photo:  { input: 'photoInput',  img: 'photoImg',  placeholder: 'photoPlaceholder',  preview: 'photoPreview',  name: 'photoName',       remove: 'photoRemove',  required: true  },
+      aadhar: { input: 'aadharInput', img: 'aadharImg', placeholder: 'aadharPlaceholder', preview: 'aadharPreview', name: 'aadharName',      remove: 'aadharRemove', required: true  },
+      pan:    { input: 'panInput',    img: 'panImg',    placeholder: 'panPlaceholder',    preview: 'panPreview',    name: 'panName_file',    remove: 'panRemove',    required: true  },
+      cheque: { input: 'chequeInput', img: 'chequeImg', placeholder: 'chequePlaceholder', preview: 'chequePreview', name: 'chequeName',      remove: 'chequeRemove', required: true  }
+    };
+
+    function setupUploadPreview(key) {
+      const cfg = UPLOADS[key];
+      const inputEl = document.getElementById(cfg.input);
+      inputEl.addEventListener('change', function() {
+        const file = this.files[0];
+        if (!file) return;
+        const previewEl = document.getElementById(cfg.preview);
+        previewEl.style.borderColor = '';
+        previewEl.style.borderStyle = 'dashed';
+        if (file.size > 2 * 1024 * 1024) {
+          alert('File size exceeds 2 MB. Please choose a smaller image.');
+          this.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById(cfg.img);
+          img.src = e.target.result;
+          img.style.display = 'block';
+          document.getElementById(cfg.placeholder).style.display = 'none';
+          previewEl.style.borderStyle = 'solid';
+          previewEl.style.borderColor = 'var(--gold)';
+          document.getElementById(cfg.name).textContent = file.name;
+          document.getElementById(cfg.name).style.display = 'block';
+          document.getElementById(cfg.remove).style.display = 'inline';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeUpload(key) {
+      const cfg = UPLOADS[key];
+      document.getElementById(cfg.input).value = '';
+      document.getElementById(cfg.img).src = '';
+      document.getElementById(cfg.img).style.display = 'none';
+      document.getElementById(cfg.placeholder).style.display = 'flex';
+      document.getElementById(cfg.preview).style.borderStyle = 'dashed';
+      document.getElementById(cfg.preview).style.borderColor = 'var(--border)';
+      document.getElementById(cfg.name).style.display = 'none';
+      document.getElementById(cfg.remove).style.display = 'none';
+    }
+
+    Object.keys(UPLOADS).forEach(setupUploadPreview);
 
     // Live ack name update
     document.getElementById('fullName').addEventListener('input', function() {
@@ -770,23 +1067,25 @@
       el.className = 'submit-status';
     }
 
-    // ── Step 1: Upload photo to Cloudinary ──
-    async function uploadToCloudinary(file) {
+    // ── Upload a file to Cloudinary, return its secure URL ──
+    // preset defaults to the general preset; pass CONFIG.cloudinaryKycUploadPreset
+    // for sensitive documents (Aadhar, PAN, cancelled cheque).
+    async function uploadToCloudinary(file, preset = CONFIG.cloudinaryUploadPreset) {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('upload_preset', CONFIG.cloudinaryUploadPreset);
+      formData.append('upload_preset', preset);
 
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${CONFIG.cloudinaryCloudName}/image/upload`,
         { method: 'POST', body: formData }
       );
 
-      if (!res.ok) throw new Error('Photo upload failed. Please try again.');
+      if (!res.ok) throw new Error('File upload failed. Please try again.');
       const data = await res.json();
       return data.secure_url; // permanent public URL
     }
 
-    // ── Step 2: POST row to SheetsDB ──
+    // ── POST row to SheetsDB ──
     async function submitToSheetsDb(row) {
       const res = await fetch(CONFIG.sheetsDbApiUrl, {
         method: 'POST',
@@ -798,6 +1097,11 @@
       return await res.json();
     }
 
+    // ── Format validators ──
+    function isValidAadhar(v)  { return /^\d{12}$/.test(v); }
+    function isValidPan(v)     { return /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(v); }
+    function isValidIfsc(v)    { return /^[A-Z]{4}0[A-Z0-9]{6}$/.test(v); }
+
     // ── Main submit handler ──
     document.getElementById('employeeForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -805,86 +1109,148 @@
 
       // Validate required fields
       const required = this.querySelectorAll('[required]');
-let valid = true;
+      let valid = true;
 
-required.forEach(el => {
-  if (el.type === 'checkbox') {
-    if (!el.checked) valid = false;
-  } else if (el.tagName === 'SELECT') {
-    if (!el.value || el.value === '') {
-      valid = false;
-      el.style.borderColor = 'var(--ruby)';
-    } else {
-      el.style.borderColor = '';
-    }
-  } else {
-    if (!el.value.trim()) {
-      valid = false;
-      el.style.borderColor = 'var(--ruby)';
-    } else {
-      el.style.borderColor = '';
-    }
-  }
-});
-
-// Explicit emergency contact checks
-['emergencyName','emergencyPhone','relationship',
- 'emergencyName2','emergencyPhone2','relationship2'].forEach(id => {
-  const el = document.getElementById(id);
-  if (!el.value || !el.value.trim()) {
-    valid = false;
-    el.style.borderColor = 'var(--ruby)';
-  }
-});
-
-if (!valid) {
-  setStatus('Please fill in all required fields before submitting.', true);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  return;
-}
-
-     // Validate photo is provided
-const photoFile = document.getElementById('photoInput').files[0];
-if (!photoFile) {
-  setStatus('Please upload a passport-size photograph before submitting.', true);
-  document.getElementById('photoPreview').style.borderColor = 'var(--ruby)';
-  document.getElementById('photoPreview').style.borderStyle = 'dashed';
-  document.getElementById('photoPreview').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  return;
-}
-
-submitBtn.disabled = true;
-submitBtn.textContent = 'Submitting…';
-
-try {
-  // Step 1 — upload photo if provided
-  let photoUrl = '';
-  if (photoFile) {
-          setStatus('Uploading photograph…');
-          photoUrl = await uploadToCloudinary(photoFile);
+      required.forEach(el => {
+        if (el.type === 'checkbox') {
+          if (!el.checked) valid = false;
+        } else if (el.tagName === 'SELECT') {
+          if (!el.value || el.value === '') {
+            valid = false;
+            el.style.borderColor = 'var(--ruby)';
+          } else {
+            el.style.borderColor = '';
+          }
+        } else {
+          if (!el.value.trim()) {
+            valid = false;
+            el.style.borderColor = 'var(--ruby)';
+          } else {
+            el.style.borderColor = '';
+          }
         }
+      });
 
-        // Step 2 — build row and send to SheetsDB
+      // Explicit emergency contact checks
+      ['emergencyName','emergencyPhone','relationship',
+       'emergencyName2','emergencyPhone2','relationship2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value || !el.value.trim()) {
+          valid = false;
+          el.style.borderColor = 'var(--ruby)';
+        }
+      });
+
+      // Format validation
+      const aadharEl = document.getElementById('aadharNumber');
+      if (aadharEl.value.trim() && !isValidAadhar(aadharEl.value.trim())) {
+        valid = false;
+        aadharEl.style.borderColor = 'var(--ruby)';
+        setStatus('Aadhar Number must be exactly 12 digits.', true);
+      }
+      const panEl = document.getElementById('panNumber');
+      const panVal = panEl.value.trim().toUpperCase();
+      panEl.value = panVal;
+      if (panVal && !isValidPan(panVal)) {
+        valid = false;
+        panEl.style.borderColor = 'var(--ruby)';
+        setStatus('PAN Number format is invalid (e.g. ABCDE1234F).', true);
+      }
+      const ifscEl = document.getElementById('ifscCode');
+      const ifscVal = ifscEl.value.trim().toUpperCase();
+      ifscEl.value = ifscVal;
+      if (ifscVal && !isValidIfsc(ifscVal)) {
+        valid = false;
+        ifscEl.style.borderColor = 'var(--ruby)';
+        setStatus('IFSC Code format is invalid (e.g. HDFC0001234).', true);
+      }
+
+      // Required file uploads: photo, aadhar, pan, cheque
+      const missingUploads = [];
+      Object.keys(UPLOADS).forEach(key => {
+        const cfg = UPLOADS[key];
+        if (cfg.required && !document.getElementById(cfg.input).files[0]) {
+          valid = false;
+          missingUploads.push(key);
+          document.getElementById(cfg.preview).style.borderColor = 'var(--ruby)';
+          document.getElementById(cfg.preview).style.borderStyle = 'dashed';
+        }
+      });
+
+      if (!valid) {
+        if (missingUploads.length && !document.getElementById('submitStatus').classList.contains('visible')) {
+          setStatus('Please upload all required documents (photo, Aadhar, PAN, cancelled cheque) and fill in all required fields.', true);
+        } else if (!document.getElementById('submitStatus').classList.contains('visible')) {
+          setStatus('Please fill in all required fields before submitting.', true);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        // Upload all provided files
+        setStatus('Uploading photograph…');
+        const photoUrl  = await uploadToCloudinary(document.getElementById('photoInput').files[0]);
+
+        setStatus('Uploading Aadhar card…');
+        const aadharUrl = await uploadToCloudinary(document.getElementById('aadharInput').files[0], CONFIG.cloudinaryKycUploadPreset);
+
+        setStatus('Uploading PAN card…');
+        const panUrl    = await uploadToCloudinary(document.getElementById('panInput').files[0], CONFIG.cloudinaryKycUploadPreset);
+
+        setStatus('Uploading cancelled cheque…');
+        const chequeUrl = await uploadToCloudinary(document.getElementById('chequeInput').files[0], CONFIG.cloudinaryKycUploadPreset);
+
+        // Build row and send to SheetsDB
         setStatus('Saving your information…');
         const row = {
-          'Employee ID':             document.getElementById('empId').value,
-          'Full Name':               document.getElementById('fullName').value.trim(),
-          'Preferred Name':          document.getElementById('preferredName').value.trim(),
-          'Gender':                  document.getElementById('gender').value,
-          'Marital Status':          document.getElementById('maritalStatus').value,
-          'Date of Birth':           document.getElementById('dob').value,
-          'Phone':                   document.getElementById('phone').value.trim(),
-          'Email':                   document.getElementById('email').value.trim(),
-          'Current Address':         document.getElementById('currentAddress').value.trim(),
-          'Permanent Address':       document.getElementById('permanentAddress').value.trim(),
-          'Emergency Contact Name':  document.getElementById('emergencyName').value.trim(),
-          'Emergency Relationship':  document.getElementById('relationship').value,
-         'Emergency Phone':         document.getElementById('emergencyPhone').value.trim(),
-'Photo URL':               photoUrl,
-'Emergency Contact Name 2': document.getElementById('emergencyName2').value.trim(),
-'Emergency Relationship 2': document.getElementById('relationship2').value,
-'Emergency Phone 2':        document.getElementById('emergencyPhone2').value.trim(),
-'Submitted At':            new Date().toISOString()
+          'Employee ID':               document.getElementById('empId').value,
+          'Full Name':                 document.getElementById('fullName').value.trim(),
+          'Preferred Name':            document.getElementById('preferredName').value.trim(),
+          'Gender':                    document.getElementById('gender').value,
+          'Marital Status':            document.getElementById('maritalStatus').value,
+          'Date of Birth':             document.getElementById('dob').value,
+          'Phone':                     document.getElementById('phone').value.trim(),
+          'Email':                     document.getElementById('email').value.trim(),
+          'Current Address':           document.getElementById('currentAddress').value.trim(),
+          'Permanent Address':         document.getElementById('permanentAddress').value.trim(),
+          'Emergency Contact Name':    document.getElementById('emergencyName').value.trim(),
+          'Emergency Relationship':    document.getElementById('relationship').value,
+          'Emergency Phone':           document.getElementById('emergencyPhone').value.trim(),
+          'Photo URL':                 photoUrl,
+          'Emergency Contact Name 2':  document.getElementById('emergencyName2').value.trim(),
+          'Emergency Relationship 2':  document.getElementById('relationship2').value,
+          'Emergency Phone 2':         document.getElementById('emergencyPhone2').value.trim(),
+
+          'Highest Degree':            document.getElementById('degree').value,
+          'Specialization':            document.getElementById('specialization').value.trim(),
+          'Institution/University':    document.getElementById('institution').value.trim(),
+          'Year of Completion':        document.getElementById('yearOfCompletion').value,
+
+          'Aadhar Number':             aadharEl.value.trim(),
+          'Aadhar DOB':                document.getElementById('aadharDob').value,
+          'Aadhar Card URL':           aadharUrl,
+          'PAN Number':                panVal,
+          'Name as per PAN':           document.getElementById('panName').value.trim(),
+          'PAN Card URL':              panUrl,
+
+          'System/Asset ID':           document.getElementById('systemAssetId').value.trim(),
+          'System Type':               document.getElementById('systemType').value,
+          'System Specifications':     document.getElementById('systemSpecs').value.trim(),
+          'System Assigned Date':      document.getElementById('systemAssignedDate').value,
+
+          'Bank Account Holder Name':  document.getElementById('bankAccountHolder').value.trim(),
+          'Bank Name':                 document.getElementById('bankName').value.trim(),
+          'Bank Account Number':       document.getElementById('bankAccountNumber').value.trim(),
+          'IFSC Code':                 ifscVal,
+          'Account Type':              document.getElementById('accountType').value,
+          'Branch Address':            document.getElementById('branchAddress').value.trim(),
+          'Cancelled Cheque URL':      chequeUrl,
+
+          'Submitted At':              new Date().toISOString()
         };
 
         await submitToSheetsDb(row);
@@ -902,55 +1268,16 @@ try {
       }
     });
 
-    // ── Photo upload preview ──
-   document.getElementById('photoInput').addEventListener('change', function() {
-  const file = this.files[0];
-  if (!file) return;
-  // Clear any validation error on the preview border
-  document.getElementById('photoPreview').style.borderColor = '';
-  document.getElementById('photoPreview').style.borderStyle = 'dashed';
-      if (file.size > 2 * 1024 * 1024) {
-        alert('File size exceeds 2 MB. Please choose a smaller image.');
-        this.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = document.getElementById('photoImg');
-        img.src = e.target.result;
-        img.style.display = 'block';
-        document.getElementById('photoPlaceholder').style.display = 'none';
-        document.getElementById('photoPreview').style.borderStyle = 'solid';
-        document.getElementById('photoPreview').style.borderColor = 'var(--gold)';
-        document.getElementById('photoName').textContent = file.name;
-        document.getElementById('photoName').style.display = 'block';
-        document.getElementById('photoRemove').style.display = 'inline';
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function removePhoto() {
-      document.getElementById('photoInput').value = '';
-      document.getElementById('photoImg').src = '';
-      document.getElementById('photoImg').style.display = 'none';
-      document.getElementById('photoPlaceholder').style.display = 'flex';
-      document.getElementById('photoPreview').style.borderStyle = 'dashed';
-      document.getElementById('photoPreview').style.borderColor = 'var(--border)';
-      document.getElementById('photoName').style.display = 'none';
-      document.getElementById('photoRemove').style.display = 'none';
-    }
-
     function resetForm() {
       document.getElementById('employeeForm').reset();
-    
+
       document.getElementById('ackName').textContent = 'the undersigned';
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submit Information';
       document.querySelectorAll('input, textarea, select').forEach(el => el.style.borderColor = '');
-      removePhoto();
+      Object.keys(UPLOADS).forEach(removeUpload);
       clearStatus();
     }
   </script>
 </body>
-</html>
 </html>
