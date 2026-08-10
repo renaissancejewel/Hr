@@ -763,6 +763,27 @@
                 <input type="number" id="yearOfCompletion" name="yearOfCompletion" min="1960" max="2035" placeholder="e.g. 2021" required/>
               </div>
             </div>
+
+            <!-- Highest Education Certificate Upload -->
+            <div style="margin-top:24px;">
+              <p style="font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-sub);margin-bottom:14px;">Highest Education Certificate <span style="color:var(--amber)">*</span></p>
+              <div class="photo-upload-wrap">
+                <div class="photo-preview doc-preview" id="educationPreview">
+                  <img id="educationImg" src="" alt="Preview"/>
+                  <div class="photo-placeholder" id="educationPlaceholder">
+                    <div class="photo-placeholder-icon">&#127891;</div>
+                    <div class="photo-placeholder-text">Certificate<br>Preview</div>
+                  </div>
+                </div>
+                <div class="photo-upload-right">
+                  <label class="photo-upload-btn" for="educationInput">&#9670; &nbsp;Choose File</label>
+                  <input type="file" id="educationInput" name="educationPhoto" accept="image/jpeg,image/png,image/webp"/>
+                  <div class="photo-hint">Upload a clear photo/scan of your highest degree/diploma certificate or marksheet.<br>Accepted formats: JPG, PNG &nbsp;&middot;&nbsp; Max size: 2 MB</div>
+                  <div class="photo-name" id="educationName"></div>
+                  <button type="button" class="photo-remove" id="educationRemove" onclick="removeUpload('education')">&#10005; Remove</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Section 5: Identification Documents -->
@@ -980,7 +1001,7 @@
       // Preset for general/low-sensitivity uploads (passport photo)
       cloudinaryUploadPreset: 'rjhr-unsigned',
 
-      // Preset for sensitive KYC documents (Aadhar, PAN, cancelled cheque)
+      // Preset for sensitive KYC documents (Aadhar, PAN, cancelled cheque, education certificate)
       // Uploads into the employee-kyc/ folder in Cloudinary
       cloudinaryKycUploadPreset: 'rjhr-sensitive-docs',
 
@@ -991,12 +1012,13 @@
 
     // ── Upload widget registry ──
     // Maps a logical key to its DOM element ids, so all upload widgets
-    // (photo, aadhar, pan, cheque) share the same preview/remove logic.
+    // (photo, education, aadhar, pan, cheque) share the same preview/remove logic.
     const UPLOADS = {
-      photo:  { input: 'photoInput',  img: 'photoImg',  placeholder: 'photoPlaceholder',  preview: 'photoPreview',  name: 'photoName',       remove: 'photoRemove',  required: true  },
-      aadhar: { input: 'aadharInput', img: 'aadharImg', placeholder: 'aadharPlaceholder', preview: 'aadharPreview', name: 'aadharName',      remove: 'aadharRemove', required: true  },
-      pan:    { input: 'panInput',    img: 'panImg',    placeholder: 'panPlaceholder',    preview: 'panPreview',    name: 'panName_file',    remove: 'panRemove',    required: true  },
-      cheque: { input: 'chequeInput', img: 'chequeImg', placeholder: 'chequePlaceholder', preview: 'chequePreview', name: 'chequeName',      remove: 'chequeRemove', required: true  }
+      photo:     { input: 'photoInput',     img: 'photoImg',     placeholder: 'photoPlaceholder',     preview: 'photoPreview',     name: 'photoName',    remove: 'photoRemove',     required: true  },
+      education: { input: 'educationInput', img: 'educationImg', placeholder: 'educationPlaceholder', preview: 'educationPreview', name: 'educationName', remove: 'educationRemove', required: true  },
+      aadhar:    { input: 'aadharInput',    img: 'aadharImg',    placeholder: 'aadharPlaceholder',    preview: 'aadharPreview',    name: 'aadharName',   remove: 'aadharRemove',    required: true  },
+      pan:       { input: 'panInput',       img: 'panImg',       placeholder: 'panPlaceholder',       preview: 'panPreview',       name: 'panName_file', remove: 'panRemove',       required: true  },
+      cheque:    { input: 'chequeInput',    img: 'chequeImg',    placeholder: 'chequePlaceholder',    preview: 'chequePreview',    name: 'chequeName',   remove: 'chequeRemove',    required: true  }
     };
 
     function setupUploadPreview(key) {
@@ -1069,7 +1091,7 @@
 
     // ── Upload a file to Cloudinary, return its secure URL ──
     // preset defaults to the general preset; pass CONFIG.cloudinaryKycUploadPreset
-    // for sensitive documents (Aadhar, PAN, cancelled cheque).
+    // for sensitive documents (Aadhar, PAN, cancelled cheque, education certificate).
     async function uploadToCloudinary(file, preset = CONFIG.cloudinaryUploadPreset) {
       const formData = new FormData();
       formData.append('file', file);
@@ -1165,7 +1187,7 @@
         setStatus('IFSC Code format is invalid (e.g. HDFC0001234).', true);
       }
 
-      // Required file uploads: photo, aadhar, pan, cheque
+      // Required file uploads: photo, education certificate, aadhar, pan, cheque
       const missingUploads = [];
       Object.keys(UPLOADS).forEach(key => {
         const cfg = UPLOADS[key];
@@ -1179,7 +1201,7 @@
 
       if (!valid) {
         if (missingUploads.length && !document.getElementById('submitStatus').classList.contains('visible')) {
-          setStatus('Please upload all required documents (photo, Aadhar, PAN, cancelled cheque) and fill in all required fields.', true);
+          setStatus('Please upload all required documents (photo, education certificate, Aadhar, PAN, cancelled cheque) and fill in all required fields.', true);
         } else if (!document.getElementById('submitStatus').classList.contains('visible')) {
           setStatus('Please fill in all required fields before submitting.', true);
         }
@@ -1194,6 +1216,9 @@
         // Upload all provided files
         setStatus('Uploading photograph…');
         const photoUrl  = await uploadToCloudinary(document.getElementById('photoInput').files[0]);
+
+        setStatus('Uploading education certificate…');
+        const educationUrl = await uploadToCloudinary(document.getElementById('educationInput').files[0], CONFIG.cloudinaryKycUploadPreset);
 
         setStatus('Uploading Aadhar card…');
         const aadharUrl = await uploadToCloudinary(document.getElementById('aadharInput').files[0], CONFIG.cloudinaryKycUploadPreset);
@@ -1229,6 +1254,7 @@
           'Specialization':            document.getElementById('specialization').value.trim(),
           'Institution/University':    document.getElementById('institution').value.trim(),
           'Year of Completion':        document.getElementById('yearOfCompletion').value,
+          'Education Certificate URL': educationUrl,
 
           'Aadhar Number':             aadharEl.value.trim(),
           'Aadhar DOB':                document.getElementById('aadharDob').value,
