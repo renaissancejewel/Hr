@@ -1112,7 +1112,7 @@
       const res = await fetch(CONFIG.sheetsDbApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: [row] })
+        body: JSON.stringify({   data: [row],   mode: 'RAW' })
       });
 
       if (!res.ok) throw new Error('Could not save your information. Please try again.');
